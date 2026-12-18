@@ -71,6 +71,7 @@
 | 2026-11-18 | 本地自建 | — | — | `serial-implement` 增加子智能体复用（上下文 < 20% 窗口且对本票有帮助）与 `scripts/context_usage.py` 上下文查询；implementer 不再 reset/压缩提交，改为完成后提交，收尾由主 agent 把 review 修复压成一个 `fix:` 提交再 `merge --no-ff` |
 | 2026-11-19 | 本地自建 | — | — | `serial-implement` 修正上下文窗口来源：`/api/model` → sqlite `kv` 目录缓存 → 旧 `models.json` 三级回退，记录新增 `limit_source`，`no-limit` 改名 `limit-unknown`；`--candidates` 只做机械筛，合格阈值（`percent` < 20，或窗口未知时 `context` ≤ 150000）只写在 SKILL.md；删除复用处「超过窗口 70% 停下报告」；新增 `scripts/test_context_usage.py` 回退链自检 |
 | 2026-12-10 | mattpocock/skills | 1.3.2 | 1.3.2 + 本地改动 | `grilling` 改为先查完再问；下次同步上游须合并保留 |
+| 2026-12-18 | 本地自建 | — | — | `serial-implement` 提交信息改用仓库正常格式，不再加 `01`、`02` 等 ticket 编号前缀或正文编号；简报共享约定补充提交信息约定 |
 
 ## 备注
 
