@@ -72,6 +72,7 @@
 | 2026-11-19 | 本地自建 | — | — | `serial-implement` 修正上下文窗口来源：`/api/model` → sqlite `kv` 目录缓存 → 旧 `models.json` 三级回退，记录新增 `limit_source`，`no-limit` 改名 `limit-unknown`；`--candidates` 只做机械筛，合格阈值（`percent` < 20，或窗口未知时 `context` ≤ 150000）只写在 SKILL.md；删除复用处「超过窗口 70% 停下报告」；新增 `scripts/test_context_usage.py` 回退链自检 |
 | 2026-12-10 | mattpocock/skills | 1.3.2 | 1.3.2 + 本地改动 | `grilling` 改为先查完再问；下次同步上游须合并保留 |
 | 2026-12-18 | 本地自建 | — | — | `serial-implement` 提交信息改用仓库正常格式，不再加 `01`、`02` 等 ticket 编号前缀或正文编号；简报共享约定补充提交信息约定 |
+| 2026-12-18 | 本地自建 | — | — | `serial-implement` 去掉 `tdd` 调用，改为按需写测试（测试如注释，按意图/边界/回归风险决定，不强制每票或行为改动必测）；新建测试设施/依赖或范围超出验收标准须先与用户商量；报告带固定测试行并运行相关测试；review 不自动按缺失测试开 finding |
 
 ## 备注
 
