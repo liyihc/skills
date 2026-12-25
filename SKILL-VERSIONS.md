@@ -47,7 +47,7 @@
 | --- | --- | --- | --- | --- |
 | github.com/mattpocock/skills | 1.3.2（tag `v1.3.2`） | 先按「偏好」对比并合并本地改动；git 从 GitHub 拉取，checkout 目标 tag（当前 `v1.3.2`），把正式技能合并写入 `~/.agents/skills/`（**不用 npx**），不包含in-progress、deprecated等。且在技能废弃时，需要将其删除并告知用户 | 2026-10-29 | 已核实与 v1.3.2 一致（仅 CRLF 换行差异）；`to-tickets` 保留本地 `slice-sizing` 与 granularity 改动，已合并进新版。`grilling` 有本地改动（2026-12-10）：改为先查完再问，同步上游时须合并保留。`grill-me` 在 v1.3.2 仅新增 `agents/openai.yaml`（未拷）。由 AI 手动安装。上游技能位于 `skills/<桶>/<技能>/`；本组只取 engineering 20 + productivity 7，**未取** `misc` 4 个、`in-progress` 7 个与 `deprecated`。 |
 | github.com/herdrdev/herdr | 未核实 | herdr安装或更新时，自动更新 | 2026-10-05 | 独立来源，单独维护。 |
-| 本地自建（非上游） | — | 直接编辑 `~/.agents/skills/<技能>/SKILL.md`，更新后台账加一行 | 2026-11-19 | 用户自建技能，非 mattpocock/skills 上游：`serial-implement`。 |
+| 本地自建（非上游） | — | 直接编辑 `~/.agents/skills/<技能>/SKILL.md`，更新后台账加一行 | 2026-12-26 | 用户自建技能，非 mattpocock/skills 上游：`serial-implement`。 |
 
 ## 偏好
 
@@ -73,6 +73,8 @@
 | 2026-12-10 | mattpocock/skills | 1.3.2 | 1.3.2 + 本地改动 | `grilling` 改为先查完再问；下次同步上游须合并保留 |
 | 2026-12-18 | 本地自建 | — | — | `serial-implement` 提交信息改用仓库正常格式，不再加 `01`、`02` 等 ticket 编号前缀或正文编号；简报共享约定补充提交信息约定 |
 | 2026-12-18 | 本地自建 | — | — | `serial-implement` 去掉 `tdd` 调用，改为按需写测试（测试如注释，按意图/边界/回归风险决定，不强制每票或行为改动必测）；新建测试设施/依赖或范围超出验收标准须先与用户商量；报告带固定测试行并运行相关测试；review 不自动按缺失测试开 finding |
+| 2026-12-26 | 本地自建 | — | — | `serial-implement` 增加「验证只覆盖本票改动、不重复全量验收」：只跑受影响测试/检查，不重跑全量测试或整包构建；多设备只验改动点，完整验收留到收尾统一一次；复用缓存/工具链、长命令设超时或转后台；踩坑与验证事实必须写进简报「更正」；主 agent 派发时带上验证范围与已知坑，ticket/spec 验收条款与用户新指示冲突时以用户为准 |
+| 2026-12-26 | 本地自建 | — | — | `serial-implement` 修正同日口径：自动化测试每票可跑全量（不限制为受影响测试），仅真机/设备只验改动行为、不做每票全量真机验收；重构精简 SKILL.md（约 14.7KB → 9.3KB），抽离 `references/brief-template.md`（简报模板/铁律/骨架）与 `references/implementer-guide.md`（验证范围/开工约定/完工报告） |
 
 ## 备注
 
